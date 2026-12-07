@@ -21,7 +21,18 @@ def test_project_round_trip_and_weather_example(tmp_path):
     saved = tmp_path / "example.json"
     save_project(saved, project)
     assert open_project(saved) == project
-    assert not Path(json.loads(saved.read_text())["weather_path"]).is_absolute()
+    stored_path = Path(json.loads(saved.read_text(encoding="utf-8"))["weather_path"])
+    different_drives = saved.drive.casefold() != project.weather_path.drive.casefold()
+    assert stored_path.is_absolute() == different_drives
+
+    local_weather = tmp_path / "weather.csv"
+    local_weather.write_bytes(project.weather_path.read_bytes())
+    local_project = replace(project, weather_path=local_weather)
+    save_project(saved, local_project)
+    assert Path(json.loads(saved.read_text(encoding="utf-8"))["weather_path"]) == Path(
+        "weather.csv"
+    )
+    assert open_project(saved) == local_project
     saved.write_text('{"version": 999}', encoding="utf-8")
     with pytest.raises(ValueError, match="Unsupported"):
         open_project(saved)

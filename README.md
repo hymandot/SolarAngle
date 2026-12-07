@@ -6,7 +6,7 @@ SolarAngle is an offline desktop application for choosing the orientation of a f
 
 ## Install and run
 
-**Windows x86-64** — In the repository’s GitHub Actions run, download the **SolarAngle-Windows-x64** artifact from a successful workflow. Open the artifact, extract the enclosed `SolarAngle-Windows-x64.zip` completely, then double-click `SolarAngle.exe` inside the extracted `SolarAngle` folder. Keep `_internal` with the executable. End users need neither Python nor internet access once the files are extracted. Native Windows verification is pending.
+**Windows x86-64** — Download the **SolarAngle-Windows-x64** artifact from a successful workflow. Open the artifact, extract the enclosed `SolarAngle-Windows-x64.zip` completely, then double-click `SolarAngle.exe` inside the extracted `SolarAngle` folder. Keep `_internal` with the executable. End users need neither Python nor internet access once the files are extracted. [Windows builds and verification](https://github.com/hymandot/SolarAngle/actions/workflows/ci.yml)
 
 **Linux x86-64** — Run from the source checkout or build a local portable folder. A current glibc-based desktop with Qt platform libraries is needed. A packaged Linux folder built in Cloud is environment-specific.
 
