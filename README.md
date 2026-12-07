@@ -4,6 +4,8 @@ SolarAngle is an offline desktop application for choosing the orientation of a f
 
 **Theoretical clear-sky potential** assumes a cloud-free atmosphere with climatological turbidity. **Weather-based estimates** use supplied measurements and reflect only the available intervals. Both are model estimates. Actual generation also depends on the installation, operational conditions and equipment.
 
+Maintained by [HymanCodes](https://github.com/hymandot).
+
 ## Install and run
 
 **Windows x86-64** — Download the **SolarAngle-Windows-x64** artifact from a successful workflow. Open the artifact, extract the enclosed `SolarAngle-Windows-x64.zip` completely, then double-click `SolarAngle.exe` inside the extracted `SolarAngle` folder. Keep `_internal` with the executable. End users need neither Python nor internet access once the files are extracted. [Windows builds and verification](https://github.com/hymandot/SolarAngle/actions/workflows/ci.yml)

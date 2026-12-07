@@ -1,6 +1,6 @@
 # Acceptance and verification
 
-Checks ran in Codex Cloud on Linux x86-64 using a clean virtual environment and the pinned dependencies. Qt used the offscreen platform, and `PYTHONTZPATH` was cleared to exercise the bundled IANA data. The workspace began without a Git repository or remote.
+Checks ran on a hosted Linux x86-64 instance using a clean virtual environment and the pinned dependencies. Qt used the offscreen platform, and `PYTHONTZPATH` was cleared to exercise the bundled IANA data.
 
 | Acceptance criterion | Status | Evidence |
 |---|---|---|
