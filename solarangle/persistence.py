@@ -8,6 +8,7 @@ from tempfile import NamedTemporaryFile
 from .config import Bounds, Orientation, Panel, Project, Site
 
 VERSION = 1
+MAX_PROJECT_BYTES = 256 * 1024
 
 
 def save_project(path, project):
@@ -37,10 +38,12 @@ def save_project(path, project):
 
 def open_project(path):
     path = Path(path)
-    if path.stat().st_size > 256 * 1024:
+    with path.open("rb") as handle:
+        encoded = handle.read(MAX_PROJECT_BYTES + 1)
+    if len(encoded) > MAX_PROJECT_BYTES:
         raise ValueError("Project JSON exceeds 256 KiB.")
     try:
-        data = json.loads(path.read_text(encoding="utf-8-sig"))
+        data = json.loads(encoded.decode("utf-8-sig"))
         if not isinstance(data, dict):
             raise ValueError("Project JSON must contain an object.")
         version = data.pop("version", None)
@@ -55,5 +58,5 @@ def open_project(path):
         if data.get("weather_path") is not None:
             data["weather_path"] = (path.resolve().parent / data["weather_path"]).resolve()
         return Project(**data)
-    except (TypeError, KeyError) as error:
+    except (TypeError, KeyError, RecursionError) as error:
         raise ValueError("Project JSON has missing or invalid fields.") from error

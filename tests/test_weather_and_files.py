@@ -16,6 +16,20 @@ from solarangle.persistence import open_project, save_project
 EXAMPLE = Path(__file__).resolve().parents[1] / "examples" / "denver_weather_example.json"
 
 
+@pytest.mark.parametrize(
+    ("content", "message"),
+    [
+        (" " * (256 * 1024 + 1), "exceeds 256 KiB"),
+        ('{"version": 1, "fields":' + "[" * 2000 + "]" * 2000 + "}", "invalid fields"),
+    ],
+)
+def test_project_load_bounds(tmp_path, content, message):
+    path = tmp_path / "project.json"
+    path.write_text(content, encoding="utf-8")
+    with pytest.raises(ValueError, match=message):
+        open_project(path)
+
+
 def test_project_round_trip_and_weather_example(tmp_path):
     project = open_project(EXAMPLE)
     saved = tmp_path / "example.json"
