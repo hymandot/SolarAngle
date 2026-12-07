@@ -22,6 +22,7 @@ EXAMPLE = Path(__file__).resolve().parents[1] / "examples" / "denver_weather_exa
         (" " * (256 * 1024 + 1), "exceeds 256 KiB"),
         ('{"version": 1, "fields":' + "[" * 2000 + "]" * 2000 + "}", "invalid fields"),
     ],
+    ids=("oversize-file", "deeply-nested-json"),
 )
 def test_project_load_bounds(tmp_path, content, message):
     path = tmp_path / "project.json"
