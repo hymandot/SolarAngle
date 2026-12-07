@@ -1,0 +1,36 @@
+{
+  "site": {
+    "latitude": -33.92,
+    "longitude": 18.42,
+    "altitude": 25,
+    "timezone": "Africa/Johannesburg"
+  },
+  "panel": {
+    "area": 2,
+    "efficiency": 0.2,
+    "losses": 0.14,
+    "albedo": 0.2
+  },
+  "start": "2025-01-01",
+  "end": "2025-12-31",
+  "step_minutes": 15,
+  "objective": "JJA",
+  "bounds": {
+    "tilt_min": 10,
+    "tilt_max": 70,
+    "azimuth_start": 315,
+    "azimuth_end": 45
+  },
+  "custom": [
+    {
+      "tilt": 32,
+      "azimuth": 0
+    },
+    {
+      "tilt": 20,
+      "azimuth": 45
+    }
+  ],
+  "weather_path": null,
+  "version": 1
+}

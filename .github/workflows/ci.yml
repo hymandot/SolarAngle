@@ -1,0 +1,91 @@
+name: SolarAngle CI and Windows portable build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: solarangle-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      QT_QPA_PLATFORM: offscreen
+      PYTHONTZPATH: ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+          architecture: x64
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libxkbcommon0
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m ruff check . && python -m ruff format --check .
+      - run: python -m pytest -q
+      - run: python -m scripts.benchmark --check --output verification/linux-ci.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SolarAngle-Linux-verification
+          path: verification/linux-ci.json
+          if-no-files-found: error
+
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 25
+    env:
+      QT_QPA_PLATFORM: offscreen
+      PYTHONTZPATH: ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+          architecture: x64
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+      - run: python -m scripts.benchmark --check --output verification/windows-ci.json
+      - run: python -m scripts.package --archive
+      - name: Smoke-test the extracted portable ZIP
+        shell: pwsh
+        run: |
+          Expand-Archive dist/SolarAngle-Windows-x64.zip -DestinationPath build/portable
+          $exe = (Resolve-Path build/portable/SolarAngle/SolarAngle.exe).Path
+          $appDir = Split-Path $exe
+          $output = Join-Path $env:RUNNER_TEMP 'solarangle-smoke'
+          Remove-Item Env:PYTHONPATH, Env:PYTHONHOME -ErrorAction SilentlyContinue
+          $env:Path = "$env:SystemRoot\System32;$env:SystemRoot"
+          $arguments = '--smoke-test "' + $output + '"'
+          $process = Start-Process $exe -ArgumentList $arguments -WorkingDirectory $env:RUNNER_TEMP -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw "SolarAngle exited with $($process.ExitCode)" }
+          $status = Get-Content (Join-Path $output 'smoke.json') | ConvertFrom-Json
+          if (!$status.passed -or $status.timezone -ne 'America/Denver') { throw 'Clear-sky smoke failed' }
+          $weather = Join-Path $appDir 'examples/denver_weather_example.json'
+          $weatherOutput = Join-Path $env:RUNNER_TEMP 'solarangle-weather'
+          $arguments = '"' + $weather + '" --smoke-test "' + $weatherOutput + '"'
+          $process = Start-Process $exe -ArgumentList $arguments -WorkingDirectory $env:RUNNER_TEMP -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw "Weather smoke exited with $($process.ExitCode)" }
+          $status = Get-Content (Join-Path $weatherOutput 'smoke.json') | ConvertFrom-Json
+          if (!$status.passed -or $status.source -ne 'Weather-based estimate') { throw 'Weather smoke failed' }
+          Copy-Item (Join-Path $output 'smoke.json') verification/windows-clear-sky-smoke.json
+          Copy-Item (Join-Path $weatherOutput 'smoke.json') verification/windows-weather-smoke.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SolarAngle-Windows-x64
+          path: dist/SolarAngle-Windows-x64.zip
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SolarAngle-Windows-verification
+          path: verification/windows-*.json
+          if-no-files-found: error

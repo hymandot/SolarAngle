@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "error": null,
+  "objective_poa_kwh_m2": 16.926281060177423,
+  "electricity_kwh": 5.8226406847010335,
+  "evaluated": 886,
+  "source": "Weather-based estimate",
+  "timezone": "America/Denver",
+  "bundle": "SolarAngle-2025-06-23-0422bbf2",
+  "elapsed_seconds": 2.3024639969999043,
+  "peak_rss_mib": 236.45703125
+}

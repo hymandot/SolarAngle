@@ -1,0 +1,193 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "numpy": "2.2.6",
+  "pandas": "2.2.3",
+  "pvlib": "0.13.1",
+  "logical_cpu_count": 3,
+  "case": "cape-town",
+  "latitude": -33.92,
+  "longitude": 18.42,
+  "timezone": "Africa/Johannesburg",
+  "start": "2025-01-01",
+  "end": "2025-12-31",
+  "default": {
+    "minutes": 15,
+    "grid_deg": [
+      10,
+      2,
+      0.5
+    ],
+    "intervals": 35040,
+    "tilt_deg": 32.0,
+    "azimuth_deg": 0.0,
+    "poa_kwh_m2": 2463.1003025141376,
+    "electricity_kwh": 847.3065040648634,
+    "evaluations": 886,
+    "vs_horizontal_pct": 14.2803502523704,
+    "preparation_seconds": 0.22631712699990203,
+    "solve_seconds": 0.10295977199984918
+  },
+  "dense_reference": {
+    "tilt_deg": 31.8,
+    "azimuth_deg": 0.0,
+    "poa_kwh_m2": 2463.1134103954846,
+    "evaluations": 32842,
+    "seconds": 2.3838585659998444
+  },
+  "orientation_convergence": [
+    {
+      "minutes": 15,
+      "grid_deg": [
+        20,
+        5,
+        1
+      ],
+      "intervals": 35040,
+      "tilt_deg": 31.92,
+      "azimuth_deg": 0.0,
+      "poa_kwh_m2": 2463.1085522101694,
+      "electricity_kwh": 847.3093419602983,
+      "evaluations": 654,
+      "vs_horizontal_pct": 14.280733013133752,
+      "preparation_seconds": 0,
+      "solve_seconds": 0.10953463999999258,
+      "delta_vs_dense_poa_pct": -0.00019723758130085756,
+      "tilt_delta_deg": 0.120000000000001,
+      "azimuth_delta_deg": 0.0
+    },
+    {
+      "minutes": 15,
+      "grid_deg": [
+        10,
+        2,
+        0.5
+      ],
+      "intervals": 35040,
+      "tilt_deg": 32.0,
+      "azimuth_deg": 0.0,
+      "poa_kwh_m2": 2463.1003025141376,
+      "electricity_kwh": 847.3065040648634,
+      "evaluations": 886,
+      "vs_horizontal_pct": 14.2803502523704,
+      "preparation_seconds": 0,
+      "solve_seconds": 0.10149092699998619,
+      "delta_vs_dense_poa_pct": -0.0005321671869285005,
+      "tilt_delta_deg": 0.1999999999999993,
+      "azimuth_delta_deg": 0.0
+    },
+    {
+      "minutes": 15,
+      "grid_deg": [
+        5,
+        1,
+        0.25
+      ],
+      "intervals": 35040,
+      "tilt_deg": 31.75,
+      "azimuth_deg": 0.0,
+      "poa_kwh_m2": 2463.112823244811,
+      "electricity_kwh": 847.310811196215,
+      "evaluations": 1893,
+      "vs_horizontal_pct": 14.280931176129496,
+      "preparation_seconds": 0,
+      "solve_seconds": 0.17660239000019828,
+      "delta_vs_dense_poa_pct": -2.3837744178578646e-05,
+      "tilt_delta_deg": -0.05000000000000071,
+      "azimuth_delta_deg": 0.0
+    }
+  ],
+  "temporal_convergence": [
+    {
+      "minutes": 60,
+      "grid_deg": [
+        10,
+        2,
+        0.5
+      ],
+      "intervals": 8760,
+      "tilt_deg": 32.0,
+      "azimuth_deg": 359.5,
+      "poa_kwh_m2": 2463.1178093620765,
+      "electricity_kwh": 847.3125264205544,
+      "evaluations": 886,
+      "vs_horizontal_pct": 14.279860261868293,
+      "preparation_seconds": 0.0656516730000476,
+      "solve_seconds": 0.05665528899999117,
+      "delta_vs_5min_poa_pct": 0.0013812215502229108
+    },
+    {
+      "minutes": 30,
+      "grid_deg": [
+        10,
+        2,
+        0.5
+      ],
+      "intervals": 17520,
+      "tilt_deg": 32.0,
+      "azimuth_deg": 0.0,
+      "poa_kwh_m2": 2463.186961073708,
+      "electricity_kwh": 847.3363146093556,
+      "evaluations": 886,
+      "vs_horizontal_pct": 14.284257374405085,
+      "preparation_seconds": 0.11182033199997932,
+      "solve_seconds": 0.06666327299990371,
+      "delta_vs_5min_poa_pct": 0.004188747300992723
+    },
+    {
+      "minutes": 15,
+      "grid_deg": [
+        10,
+        2,
+        0.5
+      ],
+      "intervals": 35040,
+      "tilt_deg": 32.0,
+      "azimuth_deg": 0.0,
+      "poa_kwh_m2": 2463.1003025141376,
+      "electricity_kwh": 847.3065040648634,
+      "evaluations": 886,
+      "vs_horizontal_pct": 14.2803502523704,
+      "preparation_seconds": 0.21458796600018104,
+      "solve_seconds": 0.0991839240000445,
+      "delta_vs_5min_poa_pct": 0.0006704520660871793
+    },
+    {
+      "minutes": 10,
+      "grid_deg": [
+        10,
+        2,
+        0.5
+      ],
+      "intervals": 52560,
+      "tilt_deg": 32.0,
+      "azimuth_deg": 0.0,
+      "poa_kwh_m2": 2463.084814058934,
+      "electricity_kwh": 847.3011760362733,
+      "evaluations": 886,
+      "vs_horizontal_pct": 14.279641652718954,
+      "preparation_seconds": 0.454635719999942,
+      "solve_seconds": 0.16200850400014133,
+      "delta_vs_5min_poa_pct": 4.1628342151156517e-05
+    },
+    {
+      "minutes": 5,
+      "grid_deg": [
+        10,
+        2,
+        0.5
+      ],
+      "intervals": 105120,
+      "tilt_deg": 32.0,
+      "azimuth_deg": 0.0,
+      "poa_kwh_m2": 2463.083788717987,
+      "electricity_kwh": 847.3008233189876,
+      "evaluations": 886,
+      "vs_horizontal_pct": 14.27957818388046,
+      "preparation_seconds": 0.7553654380001262,
+      "solve_seconds": 0.2799799630001871,
+      "delta_vs_5min_poa_pct": 0.0
+    }
+  ],
+  "peak_rss_mib": 194.37890625
+}

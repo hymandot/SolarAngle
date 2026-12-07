@@ -1,0 +1,16 @@
+# Third-party notices
+
+First-party SolarAngle source is MIT licensed. Packages and their data retain their own licenses. The portable build copies available license and copyright files from the pinned wheels into `third-party-licenses`, along with the LGPL and GPL texts and CPython license under `upstream`. See `requirements.txt` for the runtime versions.
+
+| Component | Role and terms | Upstream |
+|---|---|---|
+| CPython | Standalone interpreter, PSF license and bundled notices | [Python 3.12.10](https://www.python.org/downloads/release/python-31210/), [Python 3.12.14](https://www.python.org/downloads/release/python-31214/) |
+| Qt 6.8.3, PySide6 Essentials and Shiboken6 | Dynamically linked GUI toolkit and Python bindings under the LGPL v3 option. Qt includes separately licensed third-party components. | [Qt source](https://download.qt.io/official_releases/qt/6.8/6.8.3/single/), [binding source at v6.8.3](https://code.qt.io/cgit/pyside/pyside-setup.git/tree/?h=v6.8.3), [Qt notices](https://doc.qt.io/qt-6.8/licenses-used-in-qt.html), [Qt for Python licensing](https://doc.qt.io/qtforpython-6.8/licenses.html) |
+| pvlib | BSD-3-Clause library and packaged Linke turbidity resource. See pvlib data documentation for provenance. | [pvlib 0.13.1](https://github.com/pvlib/pvlib-python/tree/v0.13.1), [turbidity dataset](https://pvlib-python.readthedocs.io/en/v0.13.1/reference/generated/pvlib.clearsky.lookup_linke_turbidity.html) |
+| NumPy, pandas, SciPy, h5py | Scientific libraries under BSD-style terms, including any bundled native library notices shipped with their wheels | [NumPy](https://numpy.org/), [pandas](https://pandas.pydata.org/), [SciPy](https://scipy.org/), [h5py](https://www.h5py.org/) |
+| pyqtgraph | MIT charting library with notices for included color maps | [PyQtGraph 0.13.7](https://github.com/pyqtgraph/pyqtgraph/tree/pyqtgraph-0.13.7) |
+| tzdata, pytz, python-dateutil, six | IANA timezone data and supporting libraries. See their individual notices. | [IANA TZDB](https://www.iana.org/time-zones), [tzdata](https://pypi.org/project/tzdata/), [pytz](https://pypi.org/project/pytz/), [dateutil](https://pypi.org/project/python-dateutil/), [six](https://pypi.org/project/six/) |
+| Requests, certifi, idna, charset-normalizer, urllib3 | Dependencies of pvlib. SolarAngle calculations and exports work offline. | [Requests](https://pypi.org/project/requests/), [certifi](https://pypi.org/project/certifi/), [idna](https://pypi.org/project/idna/), [charset-normalizer](https://pypi.org/project/charset-normalizer/), [urllib3](https://pypi.org/project/urllib3/) |
+| PyInstaller | Packaging bootloader and tooling with a distribution exception. See the included PyInstaller terms. | [PyInstaller 6.14.2](https://github.com/pyinstaller/pyinstaller/tree/v6.14.2) |
+
+The Qt libraries and bindings are separate dynamic libraries under `SolarAngle/_internal`. Users may replace them with compatible builds and may reverse engineer the application for debugging modifications to those libraries as permitted by the LGPL. The links above identify the corresponding upstream Qt and binding releases. SolarAngle includes no first-party modifications to those libraries. A build from source also allows linking against a compatible user-supplied Qt and PySide6.

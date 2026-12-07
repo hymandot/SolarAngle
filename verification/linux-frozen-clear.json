@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "error": null,
+  "objective_poa_kwh_m2": 2604.527462889376,
+  "electricity_kwh": 895.9574472339453,
+  "evaluated": 910,
+  "source": "Theoretical clear-sky potential",
+  "timezone": "America/Denver",
+  "bundle": "SolarAngle-2025-12-31-8b7e20b0",
+  "elapsed_seconds": 4.012710921000007,
+  "peak_rss_mib": 259.609375
+}

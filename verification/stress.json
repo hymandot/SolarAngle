@@ -1,0 +1,32 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "numpy": "2.2.6",
+  "pandas": "2.2.3",
+  "pvlib": "0.13.1",
+  "logical_cpu_count": 3,
+  "case": "stress",
+  "latitude": 39.74,
+  "longitude": -104.99,
+  "timezone": "America/Denver",
+  "start": "2020-01-01",
+  "end": "2025-01-03",
+  "default": {
+    "minutes": 5,
+    "grid_deg": [
+      10,
+      2,
+      0.5
+    ],
+    "intervals": 527040,
+    "tilt_deg": 37.0,
+    "azimuth_deg": 180.0,
+    "poa_kwh_m2": 13049.516693953017,
+    "electricity_kwh": 4489.033742719838,
+    "evaluations": 910,
+    "vs_horizontal_pct": 19.737441887633622,
+    "preparation_seconds": 3.6415268030000334,
+    "solve_seconds": 1.080163133999804
+  },
+  "peak_rss_mib": 369.546875
+}
