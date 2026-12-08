@@ -1,6 +1,6 @@
 # Acceptance and verification
 
-Checks ran in Codex Cloud on Linux x86-64 using a clean virtual environment and the pinned dependencies. Qt used the offscreen platform, and `PYTHONTZPATH` was cleared to exercise the bundled IANA data. The workspace began without a Git repository or remote.
+Checks ran on a hosted Linux x86-64 instance using a clean virtual environment and the pinned dependencies. Qt used the offscreen platform, and `PYTHONTZPATH` was cleared to exercise the bundled IANA data.
 
 | Acceptance criterion | Status | Evidence |
 |---|---|---|
@@ -27,4 +27,4 @@ The default 2025 Denver and Cape Town runs took 0.398 s and 0.329 s for preparat
 - [Extracted Linux weather smoke test](linux-frozen-weather.json)
 - [Desktop heatmap preview](desktop-heatmap.png)
 - [Printable weather example](weather-report.html)
-- [Sample exports for both source modes](SolarAngle-sample-exports.zip)
+- Recreate sample exports from the clear-sky and weather projects in [`examples/`](../examples).

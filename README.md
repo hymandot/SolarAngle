@@ -8,13 +8,22 @@ SolarAngle is an offline desktop application for choosing the orientation of a f
 
 **Windows x86-64** — Download the **SolarAngle-Windows-x64** artifact from a successful workflow. Open the artifact, extract the enclosed `SolarAngle-Windows-x64.zip` completely, then double-click `SolarAngle.exe` inside the extracted `SolarAngle` folder. Keep `_internal` with the executable. End users need neither Python nor internet access once the files are extracted. [Windows builds and verification](https://github.com/hymandot/SolarAngle/actions/workflows/ci.yml)
 
-**Linux x86-64** — Run from the source checkout or build a local portable folder. A current glibc-based desktop with Qt platform libraries is needed. A packaged Linux folder built in Cloud is environment-specific.
+**Linux x86-64** — Run from the source checkout or build a local portable folder. A current glibc-based desktop with Qt platform libraries is needed. A portable Linux build requires compatible host libraries.
 
-Follow the [quick-start guide](QUICK_START.md) for the application workflow and weather format. The [technical paper](TECHNICAL_PAPER.md) describes the equations, validation and measured performance. [Third-party notices](THIRD_PARTY_NOTICES.md) cover the bundled libraries and data.
+The [portable quick-start guide](QUICK_START.md) also ships with the application. The [technical paper](TECHNICAL_PAPER.md) describes the equations, validation and measured performance. [Third-party notices](THIRD_PARTY_NOTICES.md) cover the bundled libraries and data.
+
+## Configure and run a project
+
+1. Open a JSON project in [`examples/`](examples), or set a location, IANA timezone, inclusive date range, and timestep in the sidebar.
+2. Enter panel area, efficiency, losses, albedo, and orientation bounds. Tilt is measured from horizontal. Azimuth runs clockwise from geographic north.
+3. Select clear sky or import interval-average irradiance as CSV. Use the `timestamp,ghi,dni,dhi` header, with an explicit UTC offset on interval-start timestamps and W/m² for each irradiance value. Choose the CSV timestep in the app. Incomplete intervals reduce coverage and are left unfilled.
+4. Run optimization, compare the selected orientation with the baseline panels, and export CSV, figures, and a standalone HTML report.
+
+The project uses Python, PySide6, PyQtGraph, and pvlib. Review [the model and validation](TECHNICAL_PAPER.md) for the assumptions behind the energy estimates.
 
 ## Develop and reproduce
 
-Use 64-bit CPython 3.12. The CI workflow selects 3.12.10. The Linux Cloud verification used 3.12.14. Dependency files pin runtime and development requirements including their transitive Python dependencies. Use wheels from the configured Python package index when preparing a build. On Debian/Ubuntu, headless Qt needs `libegl1`, `libgl1` and `libxkbcommon0`. A visible X11 session may additionally need `libxcb-cursor0` and other XCB libraries.
+Use 64-bit CPython 3.12. The CI workflow selects 3.12.10. The recorded Linux validation used 3.12.14. Dependency files pin runtime and development requirements including their transitive Python dependencies. Use wheels from the configured Python package index when preparing a build. On Debian/Ubuntu, headless Qt needs `libegl1`, `libgl1` and `libxkbcommon0`. A visible X11 session may additionally need `libxcb-cursor0` and other XCB libraries.
 
 ```bash
 python3.12 -m venv .venv
