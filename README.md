@@ -1,25 +1,25 @@
 # SolarAngle
 
-SolarAngle is an offline desktop application for choosing the orientation of a fixed solar panel and estimating plane-of-array irradiation and electricity. It uses pvlib solar geometry and Ineichen clear-sky modeling, with an optional measured-irradiance CSV. The single-window app runs on the CPU and uses local files. The portable Windows build includes the Python runtime, Qt, turbidity data and IANA timezones.
+[![Tests and Windows packaging](https://github.com/hymandot/SolarAngle/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/hymandot/SolarAngle/actions/workflows/ci.yml)
 
-**Theoretical clear-sky potential** assumes a cloud-free atmosphere with climatological turbidity. **Weather-based estimates** use supplied measurements and reflect only the available intervals. Both are model estimates. Actual generation also depends on the installation, operational conditions and equipment.
+SolarAngle compares tilt and azimuth for fixed solar panels. It estimates irradiation on the panel and the resulting electricity using either a pvlib clear-sky model or measured irradiance from a CSV. The desktop app runs offline and exports plots, data, and a standalone HTML report.
+
+![SolarAngle showing estimated energy across a grid of tilt and azimuth angles](verification/desktop-heatmap.png)
 
 ## Install and run
 
-**Windows x86-64** — Download the **SolarAngle-Windows-x64** artifact from a successful workflow. Open the artifact, extract the enclosed `SolarAngle-Windows-x64.zip` completely, then double-click `SolarAngle.exe` inside the extracted `SolarAngle` folder. Keep `_internal` with the executable. End users need neither Python nor internet access once the files are extracted. [Windows builds and verification](https://github.com/hymandot/SolarAngle/actions/workflows/ci.yml)
+**Windows x64.** Download `SolarAngle-Windows-x64` from a successful [workflow run](https://github.com/hymandot/SolarAngle/actions/workflows/ci.yml). Extract the enclosed ZIP and open `SolarAngle/SolarAngle.exe`. Keep `_internal` beside the executable. The bundle includes Python, Qt, turbidity data, and the IANA time zone database.
 
-**Linux x86-64** — Run from the source checkout or build a local portable folder. A current glibc-based desktop with Qt platform libraries is needed. A portable Linux build requires compatible host libraries.
+**Linux x86-64.** Run from source or package a build on a compatible glibc-based desktop with Qt platform libraries. See the [desktop guide](QUICK_START.md) for a first run.
 
-The [portable quick-start guide](QUICK_START.md) also ships with the application. The [technical paper](TECHNICAL_PAPER.md) describes the equations, validation and measured performance. [Third-party notices](THIRD_PARTY_NOTICES.md) cover the bundled libraries and data.
-
-## Configure and run a project
+## Compare panel orientations
 
 1. Open a JSON project in [`examples/`](examples), or set a location, IANA timezone, inclusive date range, and timestep in the sidebar.
 2. Enter panel area, efficiency, losses, albedo, and orientation bounds. Tilt is measured from horizontal. Azimuth runs clockwise from geographic north.
 3. Select clear sky or import interval-average irradiance as CSV. Use the `timestamp,ghi,dni,dhi` header, with an explicit UTC offset on interval-start timestamps and W/m² for each irradiance value. Choose the CSV timestep in the app. Incomplete intervals reduce coverage and are left unfilled.
 4. Run optimization, compare the selected orientation with the baseline panels, and export CSV, figures, and a standalone HTML report.
 
-The project uses Python, PySide6, PyQtGraph, and pvlib. Review [the model and validation](TECHNICAL_PAPER.md) for the assumptions behind the energy estimates.
+Clear-sky runs model cloud-free potential. Weather-based runs use only the intervals present in the input, so check coverage before comparing totals. Both modes estimate generation from the entered panel efficiency and losses. Actual output also depends on equipment and site conditions.
 
 ## Develop and reproduce
 
@@ -55,7 +55,7 @@ python -m scripts.package --archive
 
 Build Windows binaries on a Windows x64 host. The result is under `dist/SolarAngle-Windows-x64.zip`. GitHub Actions runs native Linux and Windows tests, builds the Windows ZIP with PyInstaller, extracts the ZIP, smoke-tests clear-sky and weather-based analyses from outside the bundle, and uploads verified build artifacts if the job succeeds. The Windows test strips Python-related path settings and forces bundled IANA data. Source installs and builds need package access or a wheel cache. The application uses local resources at runtime.
 
-## Code layout
+## How the model is organized
 
 - `solarangle/config.py` and `persistence.py` define validated project inputs and versioned JSON.
 - `geometry.py`, `irradiance.py`, `energy.py` and `optimization.py` implement the numerical model, integration and search.
@@ -63,4 +63,4 @@ Build Windows binaries on a Windows x64 host. The result is under `dist/SolarAng
 - `gui.py`, `gui_settings.py` and `visualization.py` manage desktop interaction and scientific charts.
 - `exporting.py` writes CSV, PNG and printable HTML. `scripts/` contains example generation, experiments and packaging.
 
-SolarAngle source is distributed under the [MIT license](LICENSE).
+[Model and equations](TECHNICAL_PAPER.md) · [Verification results](verification/README.md) · [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)

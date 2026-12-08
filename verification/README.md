@@ -14,7 +14,8 @@ Checks ran on a hosted Linux x86-64 instance using a clean virtual environment a
 | Format, lint and pinned dependencies | Passed | Ruff check and format, pip dependency check, 33 pytest cases. PyQtGraph emitted upstream exporter deprecation warnings. |
 | Packaged Linux desktop, including bundled IANA and turbidity data | Passed | PyInstaller ZIP extracted outside the source tree and tested with both source modes |
 | Windows x64 dependency resolution and native Windows workflow configuration | Passed | Binary wheel download for CPython 3.12.10 and structural YAML check |
-| Native Windows tests, Windows ZIP smoke test and 4 GB Windows machine behavior | Unverified | The available Cloud executor is Linux. The configured GitHub Actions job builds and tests the Windows artifact on a native runner. |
+| Native Windows tests and extracted ZIP smoke test | Passed | The [Windows CI job](https://github.com/hymandot/SolarAngle/actions/runs/48011339420) ran pytest, the benchmark check, packaging, and the extracted bundle smoke test. |
+| Performance on a 4 GB Windows machine | Unverified | The hosted Windows runner tests the package. A separate 4 GB hardware run is still needed. |
 
 The default 2025 Denver and Cape Town runs took 0.398 s and 0.329 s for preparation and solving. Peak RSS across the full convergence experiments was 193.3 MiB and 194.4 MiB. The 1,830-day Denver stress run took 4.722 s with 369.5 MiB peak RSS. These are Linux results. Clear-sky production figures are theoretical estimates, and the weather example deliberately uses synthetic data.
 
